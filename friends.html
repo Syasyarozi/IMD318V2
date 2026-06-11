@@ -1,0 +1,275 @@
+<!DOCTYPE html>      
+<html>
+<head>
+    <title>My Friends</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, sans-serif;
+            background:url('image/background.png') no-repeat center center/cover;
+            background-attachment:fixed;
+            position:relative;
+        }
+
+        body::before{
+            content:"";
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.55);
+            z-index:-2;
+        }
+
+        body::after{
+            content:"";
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background-image:url("https://i.imgur.com/4M7IWwP.png");
+            opacity:0.08;
+            z-index:-1;
+        }
+
+        .top-bar{
+            width:100%;
+            background:#800000;
+            color:white;
+            padding:15px;
+            text-align:center;
+            font-weight:bold;
+        }
+
+        .navbar{
+            width:100%;
+            background:white;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 40px;
+        }
+
+        .logo{
+            display:flex;
+            align-items:center;
+        }
+
+        .logo img{
+            width:90px;
+            height:90px;
+            border-radius:50%;
+            border:4px solid #800000;
+            margin-right:20px;
+            object-fit:cover;
+        }
+
+  
+        .logo-text h1{
+            font-size:28px;
+            color:#800000;
+        }
+
+        .logo-text p{
+            color:gray;
+            font-size:18px;
+        }
+
+        .menu nav{
+            display:flex;
+            gap:10px;
+        }
+
+        .menu nav a{
+            text-decoration:none;
+            color:#800000;
+            border:2px solid #800000;
+            padding:10px 20px;
+            border-radius:50px;
+            background:white;
+            transition:0.3s;
+            font-size:14px;
+            font-weight:bold;
+        }
+
+        .menu nav a:hover{
+            background:#800000;
+            color:white;
+        }
+
+        .menu nav a.active{
+            background:#800000;
+            color:white;
+        }
+
+        .friends-section{
+            padding:50px 20px;
+        }
+
+        .title{
+            text-align:center;
+            color:white;
+            font-size:45px;
+            margin-bottom:30px;
+        }
+
+        .friends-grid{
+            max-width:1200px;
+            margin:auto;
+            display:grid;
+            grid-template-columns:repeat(3, 1fr);
+            gap:25px;
+        }
+
+        .friends-card{
+            background:white;
+            padding:12px 12px 25px 12px;
+            border-radius:12px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.3);
+            transition:0.3s;
+        }
+
+        .friends-card:hover{
+            transform:scale(1.05);
+        }
+
+        .friends-card img{
+            width:100%;
+            border-radius:8px;
+            display:block;
+            object-fit:cover;
+        }
+
+        .landscape{ height:220px; }
+        .portrait{ height:320px; }
+
+        .caption{
+            text-align:center;
+            margin-top:10px;
+            font-weight:bold;
+            color:#333;
+        }
+
+        .t1{ transform:rotate(-4deg); }
+        .t2{ transform:rotate(3deg); }
+        .t3{ transform:rotate(-2deg); }
+        .t4{ transform:rotate(4deg); }
+        .t5{ transform:rotate(-3deg); }
+        .t6{ transform:rotate(2deg); }
+
+        .back-btn{
+            display:inline-block;
+            margin:30px auto;
+            padding:15px 35px;
+            background:#800000;
+            color:white;
+            border-radius:50px;
+            text-decoration:none;
+        }
+
+        footer{
+            text-align:center;
+            padding:20px;
+            background:#800000;
+            color:white;
+            margin-top:30px;
+            font-size:14px;
+        }
+
+        @media(max-width:1000px){
+            .friends-grid{ grid-template-columns:repeat(2,1fr); }
+        }
+
+        @media(max-width:768px){
+            .friends-grid{ grid-template-columns:1fr; }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="top-bar">
+    Welcome To My Friends Page 💕
+</div>
+
+<div class="navbar">
+    <div class="logo">
+        <img src="image/Sya pic.jpg">
+        <div class="logo-text">
+            <h1>SITI NUR SYASYA</h1>
+            <p>Information Management Student</p>
+        </div>
+    </div>
+
+    <div class="menu">
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="aboutme.html">About Me</a>
+            <a href="education.html">Education</a>
+            <a href="family.html">Family Members</a>
+            <a href="friends.html" class="active">Friends</a>
+            <a href="hobby.html">Hobby</a>
+            <a href="gallery.html">Gallery</a>
+        </nav>
+    </div>
+</div>
+
+<section class="friends-section">
+
+    <h1 class="title">My Lovely Friends 💖</h1>
+
+    <div class="friends-grid">
+
+        <div class="friends-card t1">
+            <img src="image/friend1.jpg" class="landscape">
+            <div class="caption">Ani • Farra • Tasha and Me!</div>
+        </div>
+
+        <div class="friends-card t2">
+            <img src="image/friend2.jpg" class="landscape">
+            <div class="caption">My Classmates</div>
+        </div>
+
+        <div class="friends-card t4">
+            <img src="image/Sk(3).jpg" class="portrait">
+            <div class="caption">🫶High School Friend🫶</div>
+        </div>
+
+        <div class="friends-card t4">
+            <img src="image/friend10.jpg" class="portrait">
+            <div class="caption">🫶with tasha and Ismadalia🫶</div>
+        </div>
+
+        <div class="friends-card t5">
+            <img src="image/friend11.jpg" class="portrait">
+            <div class="caption">Mirror Selfie with Farra 😆</div>
+        </div>
+
+        <div class="friends-card t6">
+            <img src="image/friend12.jpg" class="portrait">
+            <div class="caption">My Girls Classmate in our corporate attire 😁</div>
+        </div>
+
+    </div>
+
+    <center>
+        <a href="index.html" class="back-btn">⬅ Back To Home</a>
+    </center>
+
+</section>
+
+<footer>
+    <p>&copy; 2026 Siti Nur Syasya. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

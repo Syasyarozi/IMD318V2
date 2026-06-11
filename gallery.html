@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <title>My Gallery</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, sans-serif;
+            background:url('image/background.png') no-repeat center center/cover;
+            background-attachment:fixed;
+            position:relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        body::before{
+            content:"";
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.55);
+            z-index:-1;
+        }
+
+        /* TOP BAR */
+        .top-bar{
+            width:100%;
+            background:#800000;
+            color:white;
+            padding:15px 50px;
+            text-align:center;
+            font-size:18px;
+        }
+
+        /* NAVBAR */
+        .navbar{
+            width:100%;
+            background:white;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 40px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo{
+            display:flex;
+            align-items:center;
+        }
+
+        .logo img{
+            width:90px;
+            height:90px;
+            border-radius:50%;
+            object-fit:cover;
+            border:4px solid #800000;
+            margin-right:20px;
+        }
+
+        .logo-text h1{
+            color:#800000;
+            font-size:30px;
+        }
+
+        .logo-text p{
+            color:gray;
+            font-size:18px;
+        }
+
+        /* MENU */
+        .menu ul{
+            list-style:none;
+            display:flex;
+            gap:10px;
+            flex-wrap:wrap;
+        }
+
+        .menu ul li a{
+            text-decoration:none;
+            color:#800000;
+            border:2px solid #800000;
+            padding:10px 20px;
+            border-radius:50px;
+            font-weight:bold;
+            background:white;
+            transition:0.3s;
+        }
+
+        .menu ul li a:hover{
+            background:#800000;
+            color:white;
+        }
+
+        .active{
+            background:#800000;
+            color:white !important;
+        }
+
+        /* GALLERY SECTION */
+        .gallery-section{
+            padding:60px 40px;
+            flex: 1;
+        }
+
+        .gallery-container{
+            max-width:1300px;
+            margin:auto;
+            background:white;
+            padding:40px;
+            border-radius:20px;
+            box-shadow:0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .title{
+            text-align:center;
+            color:#800000;
+            font-size:45px;
+            margin-bottom:50px;
+        }
+
+        .gallery-grid{
+            column-count: 3;
+            column-gap: 20px;
+            width: 100%;
+        }
+
+        .gallery-item{
+            display: inline-block;
+            width: 100%;
+            margin-bottom: 20px;
+            background:#f9f9f9;
+            border-radius:15px;
+            overflow:hidden;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+            transition:0.3s;
+            border: 2px solid #eee;
+        }
+
+        .gallery-item:hover{
+            transform: scale(1.03);
+            border-color: #800000;
+        }
+
+        .gallery-item img{
+            width:100%;
+            height: auto;
+            display: block;
+            border-bottom: 1px solid #eee;
+        }
+
+        .gallery-caption{
+            padding: 15px;
+            text-align: center;
+            background: white;
+            color: #800000;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .btn-wrapper {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin-top: 40px;
+        }
+
+        .back-btn{
+            display:inline-block;
+            padding:15px 35px;
+            background:#800000;
+            color:white;
+            text-decoration:none;
+            border-radius:50px;
+            transition:0.3s;
+            font-weight: bold;
+        }
+
+        .back-btn:hover{
+            background:#a00000;
+        }
+
+        /* FOOTER */
+        footer {
+            width: 100%;
+            background: #800000;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            margin-top: 40px;
+            border-top: 3px solid #600000;
+        }
+
+        @media(max-width:1100px){
+            .gallery-grid{
+                column-count: 2;
+            }
+        }
+
+        @media(max-width:650px){
+            .navbar{
+                flex-direction:column;
+                gap:20px;
+            }
+            .gallery-grid{
+                column-count: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="top-bar">
+    Welcome To My Gallery
+</div>
+
+<div class="navbar">
+    <div class="logo">
+        <img src="image/Sya pic.jpg" alt="Siti Nur Syasya">
+        <div class="logo-text">
+            <h1>SITI NUR SYASYA</h1>
+            <p>Information Management Student</p>
+        </div>
+    </div>
+
+     <div class="menu">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutme.html">About Me</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="family.html">Family Members</a></li>
+            <li><a href="friends.html">Friends</a></li>
+            <li><a href="hobby.html">Hobby</a></li>
+            <li><a href="gallery.html" class="active">Gallery</a></li>
+        </ul>
+    </div>
+</div>
+
+<section class="gallery-section">
+<div class="gallery-container">
+    <h1 class="title">Photo Gallery</h1>
+
+    <div class="gallery-grid">
+
+        <div class="gallery-item">
+            <img src="image/us.jpg" alt="Family">
+            <div class="gallery-caption">My Family</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="image/gallery1.jpg" alt="My Kori Cafe">
+            <div class="gallery-caption">My Kori Cafe</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="image/gallery3.jpg" alt="My Older Brother's Akad Nikah Wedding">
+            <div class="gallery-caption">My Older Brother's Akad Nikah Wedding</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="image/gallery5.jpg" alt="with my makcik,maksu and my grandma">
+            <div class="gallery-caption">with my makcik,maksu and my grandma</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="image/gallery7.jpg" alt="Quality Time with My Bestfriends">
+            <div class="gallery-caption">Quality Time with My Bestfriends</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="image/gallery9.jpg" alt="My brother's wedding at my house">
+            <div class="gallery-caption">My brother's wedding at my house</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="image/gallery12.jpg" alt="Interior of Design The Al-Bukahry's Library">
+            <div class="gallery-caption">Interior of Design The Al-Bukahry's Library</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="image/gallery13.jpg" alt="Me and myclassmates taking picture infront of National Archives">
+            <div class="gallery-caption">Me and myclassmates taking picture infront of National Archives</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="image/gallery15.jpg" alt="Korean Foods at Baeshake Cafe">
+            <div class="gallery-caption">Korean Foods at Baeshake Cafe</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="image/gallery17.jpg" alt="Outing and Shopping">
+            <div class="gallery-caption">Outing and Shopping</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="image/gallery18.jpg" alt="Winning The silver medal of sport game which is Tarik tali">
+            <div class="gallery-caption">Winning The silver medal of sport game which is Tarik tali</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="image/gallery20.jpg" alt="Spagetthi Aglio Olio at Overstepped Cafe">
+            <div class="gallery-caption">Spagetthi Aglio Olio at Overstepped Cafe</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="image/gallery21.jpg" alt="My lovely Cat which is his name is Poyeng">
+            <div class="gallery-caption">My lovely Cat which is his name is Poyeng</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="image/gallery22.jpg" alt="Memorable Moment photoshoot with my Diploma classmates">
+            <div class="gallery-caption">Memorable Moment photoshoot with my Diploma classmates</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="image/gallery27.jpg" alt="My Diploma Classmates">
+            <div class="gallery-caption">My Diploma Classmates KCDIM1105A</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="image/gallery29.jpg" alt="The gallery of art painting from Faculty of Art and Design">
+            <div class="gallery-caption">The gallery of art painting from Faculty of Art and Design</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="image/gallery33.jpg" alt="Engagement event of my older brother with my sister in law">
+            <div class="gallery-caption">Memorable Moment</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="image/gallery37.jpg" alt="My Childhood">
+            <div class="gallery-caption">My Childhood</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="image/gallery38.jpg" alt="Look at the Sky at Pantai Merdeka">
+            <div class="gallery-caption">Look at the Sky at Pantai Merdeka</div>
+        </div>
+
+       </div>
+
+    <div class="btn-wrapper">
+        <a href="index.html" class="back-btn">⬅ Back To Home</a>
+    </div>
+</div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Siti Nur Syasya. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

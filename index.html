@@ -1,0 +1,436 @@
+<!DOCTYPE html>     
+<html>
+<head>
+    <title>My Website</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, sans-serif;
+            background:#f5f5f5;
+        }
+
+        #bg-music{
+            position:fixed;
+            bottom:20px;
+            right:20px;
+            z-index:999;
+            width:250px;
+            opacity:0.85;
+        }
+
+        .top-bar{
+            width:100%;
+            background:#800000;
+            color:white;
+            padding:12px 50px;
+            display:flex;
+            justify-content:space-between; 
+            align-items:center;
+            font-size:17px;
+        }
+
+        .social-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .social-label {
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 24px; 
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .social-icons a:hover {
+            color: #ffcccc; 
+            transform: scale(1.2);
+        }
+
+        .navbar{
+            width:100%;
+            background:#800000;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 40px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .logo{
+            display:flex;
+            align-items:center;
+        }
+
+        .logo img{
+            width:90px;
+            height:90px;
+            margin-right:20px;
+            border-radius:50%;
+            object-fit:cover;
+            border:4px solid white; 
+            cursor: pointer;
+            transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .logo img:hover {
+            transform: scale(1.1) rotate(10deg);
+            border-color: #ffcccc;
+            box-shadow: 0 0 15px rgba(255, 204, 204, 0.6);
+        }
+      
+        .logo-text h1{
+            font-size:28px;
+            color:white;
+        }
+
+        .logo-text p{
+            color:#ffcccc; 
+            font-size:18px;
+        }
+
+        nav{
+            display:flex;
+            gap:10px;
+        }
+
+        nav a{
+            text-decoration:none;
+            color:white; 
+            font-size:14px;
+            font-weight:bold;
+            padding:10px 20px;
+            border:2px solid white; 
+            border-radius:50px;
+            background:transparent;
+            transition:0.3s;
+        }
+  
+        nav a:hover, nav a.active {
+            background:white;
+            color:#800000; 
+            transform:translateY(-3px);
+            box-shadow:0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .slideshow-container{
+            width:100%;
+            height:90vh;
+            position:relative;
+            overflow:hidden;
+            background:black;
+        }
+
+        .slide{
+            position:absolute;
+            width:100%;
+            height:100%;
+            opacity:0; 
+            transition: opacity 0.8s ease-in-out; 
+            z-index: 1;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .slide img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            object-position:center 20%;
+            filter:brightness(110%) contrast(105%) saturate(120%);
+        }
+
+        .overlay{
+            position:absolute;
+            width:100%;
+            height:100%;
+            background:linear-gradient(rgba(0,0,0,0.05), rgba(0,0,0,0.15));
+            top:0;
+            left:0;
+            z-index: 3; 
+        }
+
+        .prev-btn, .next-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(128, 0, 0, 0.8); 
+            color: white;
+            border: 2px solid white;
+            width: 55px;
+            height: 55px;
+            font-size: 22px;
+            cursor: pointer;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10; 
+            transition: 0.3s;
+        }
+
+        .prev-btn:hover, .next-btn:hover {
+            background: white;
+            color: #800000;
+            box-shadow: 0 0 15px rgba(255,255,255,0.6);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev-btn { left: 30px; }
+        .next-btn { right: 30px; }
+
+   
+        .sparkle {
+            position: absolute;
+            pointer-events: none; 
+            z-index: 5; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: flashGlow 2s ease-in-out forwards;
+        }
+
+       
+        .sparkle::shadow-core {
+            content: '';
+            position: absolute;
+            width: 35%;
+            height: 35%;
+            background: rgba(255, 255, 255, 1);
+            border-radius: 50%;
+            box-shadow: 0 0 12px 6px rgba(255, 255, 255, 0.9), 
+                        0 0 20px 12px rgba(255, 204, 204, 0.5);         }
+
+           .sparkle::before {
+            content: '';
+            position: absolute;
+            width: 250%; /* Garisan memanjang ke kiri & kanan */
+            height: 12%; /* Sangat nipis & tajam */
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.9) 30%, #fff 50%, rgba(255,255,255,0.9) 70%, transparent);
+            transform: scaleX(1);
+        }
+
+        /* Garisan Menegak Tajam (Vertical Flare) */
+        .sparkle::after {
+            content: '';
+            position: absolute;
+            width: 12%; 
+            height: 250%; /* Garisan memanjang ke atas & bawah */
+            background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.9) 30%, #fff 50%, rgba(255,255,255,0.9) 70%, transparent);
+            transform: scaleY(1);
+        }
+
+    
+        @keyframes flashGlow {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.3;
+            }
+            40% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+            60% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(0.4);
+                opacity: 0;
+            }
+        }
+    
+
+        .footer{
+            width:100%;
+            background:#800000;
+            color:white;
+            text-align:center;
+            padding:25px;
+            font-size:14px;
+            margin-top:20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<audio id="bg-music" autoplay loop controls>
+    <source src="audio/TaylorSwift.mp3" type="audio/mpeg">
+</audio>
+
+<div class="navbar">
+
+    <div class="logo">
+        <img src="image/Sya pic.jpg">
+
+        <div class="logo-text">
+            <h1>SITI NUR SYASYA</h1>
+            <p>Information Management Student</p>
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="aboutme.html">About Me</a>
+        <a href="education.html">Education</a>
+        <a href="family.html">Family Members</a>
+        <a href="friends.html">Friends</a>
+        <a href="hobby.html">Hobby</a>
+        <a href="gallery.html">Gallery</a>
+    </nav>
+
+</div>
+
+<div class="slideshow-container" id="slideshow">
+
+    <button class="prev-btn" onclick="userChangeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+    <button class="next-btn" onclick="userChangeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+
+    <div class="slide active">
+        <img src="image/slideshow.png">
+        <div class="overlay"></div>
+    </div>
+
+    <div class="slide">
+        <img src="image/myself.png">
+        <div class="overlay"></div>
+    </div>
+
+    <div class="slide">
+        <img src="image/mystory.png">
+        <div class="overlay"></div>
+    </div>
+
+</div>
+
+<div class="footer">
+    <div class="social-wrapper">
+        <span class="social-label">My Social Media Account:</span>
+        <div class="social-icons">
+            <a href="https://www.instagram.com/nr.sya_rz/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/60163310892" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.tiktok.com/@syaarz._" target="_blank"><i class="fab fa-tiktok"></i></a>
+        </div>
+    </div>
+    <p>&copy; 2026 Siti Nur Syasya. All Rights Reserved.</p>
+</div>
+
+<script>
+    let currentSlideIndex = 0;
+    const slides = document.querySelectorAll('.slide');
+    let autoplayTimer;
+
+    function changeSlide(direction) {
+        slides[currentSlideIndex].classList.remove('active');
+        currentSlideIndex += direction;
+
+        if (currentSlideIndex >= slides.length) {
+            currentSlideIndex = 0;
+        }
+        if (currentSlideIndex < 0) {
+            currentSlideIndex = slides.length - 1;
+        }
+
+        slides[currentSlideIndex].classList.add('active');
+    }
+
+    function userChangeSlide(direction) {
+        changeSlide(direction);
+        resetAutoplay(); 
+    }
+
+    function startAutoplay() {
+        autoplayTimer = setInterval(function() {
+            changeSlide(1);
+        }, 5000); 
+    }
+
+    function resetAutoplay() {
+        clearInterval(autoplayTimer);
+        startAutoplay();
+    }
+
+    startAutoplay();
+
+    // ===============================================
+    // JAVASCRIPT JANA KILAUAN INTEGRASI INTI CAHAYA
+    // ===============================================
+    const slideshowContainer = document.getElementById('slideshow');
+
+    function createSparkle() {
+        const sparkle = document.createElement('div');
+        sparkle.classList.add('sparkle');
+
+        // Guna sub-elemen untuk mencipta bulatan putih bercahaya tebal di tengah silauan paksi
+        const core = document.createElement('div');
+        core.style.cssText = `
+            position: absolute;
+            width: 40%;
+            height: 40%;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 4px #fff, 0 0 18px 8px rgba(255,204,204,0.6);
+        `;
+        sparkle.appendChild(core);
+
+        // Saiz utama kotak tengah (antara 10px hingga 22px) 
+        const size = Math.random() * 12 + 10;
+        sparkle.style.width = `${size}px`;
+        sparkle.style.height = `${size}px`;
+
+        // Posisi rawak koordinat X dan Y
+        const posX = Math.random() * slideshowContainer.offsetWidth;
+        const posY = Math.random() * slideshowContainer.offsetHeight;
+        sparkle.style.left = `${posX}px`;
+        sparkle.style.top = `${posY}px`;
+
+        // Putaran rawak (0 hingga 45 darjah) supaya kedudukan silauan paksi silang kelihatan natural & dinamik
+        const randomRotation = Math.random() * 45;
+        sparkle.style.transform = `rotate(${randomRotation}deg)`;
+
+        slideshowContainer.appendChild(sparkle);
+
+        // Padam elemen selepas animasi 2 saat tamat
+        setTimeout(() => {
+            sparkle.remove();
+        }, 2000);
+    }
+
+    // Jarak masa silauan keluar (Setiap 250ms dibiar tenang supaya tak terlalu berserabut)
+    setInterval(createSparkle, 250);
+</script>
+
+</body>
+</html>

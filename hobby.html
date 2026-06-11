@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<title>My Hobbies</title>
+
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    transition: background-image 0.8s ease-in-out;
+}
+
+body:has(#s1:checked) { background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('image/background.png'); }
+body:has(#s2:checked) { background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('image/background.png'); }
+body:has(#s3:checked) { background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('image/background.png'); }
+body:has(#s4:checked) { background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('image/background.png'); }
+body:has(#s5:checked) { background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('image/background.png'); }
+
+/* TOP BAR */
+.top-bar {
+    background: #800000;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-weight: bold;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 15px 40px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    flex-wrap: wrap; 
+    gap: 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 90px; /* Ditukar ke 90px supaya sama saiz dengan fail index.html */
+    height: 90px;
+    border-radius: 50%;
+    border: 4px solid #800000;
+    margin-right: 20px;
+    object-fit: cover;
+}
+
+.logo-text h1 {
+    font-size: 28px;
+    color: #800000;
+}
+
+.logo-text p {
+    color: gray;
+    font-size: 18px;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px; 
+}
+
+.menu a {
+    text-decoration: none;
+    padding: 10px 20px;
+    border: 2px solid #800000;
+    border-radius: 50px;
+    color: #800000;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.menu a:hover, .menu a.active {
+    background: #800000;
+    color: white;
+}
+
+/* SECTION */
+.hobby-section {
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.title {
+    text-align: center;
+    color: white;
+    font-size: 45px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 60px;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.6), 0 0 25px rgba(255, 255, 255, 0.4);
+}
+
+.slider-container {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    height: 550px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px; 
+}
+
+input[type="radio"] {
+    display: none;
+}
+
+.slides-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform-style: preserve-3d;
+}
+
+.card {
+    position: absolute;
+    width: 260px;
+    height: 460px;
+    background: white;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: -15px 25px 35px rgba(0,0,0,0.5);
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.6s;
+    transform-origin: center center;
+}
+
+.card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-bottom: 1px solid #eee;
+}
+
+.card-content {
+    padding: 15px 12px;
+    text-align: center;
+}
+
+.card-content h2 {
+    color: #800000;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.card-content p {
+    font-size: 11px;
+    color: #666;
+    line-height: 1.4;
+}
+
+.btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 24px;
+    display: none; 
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: rgba(255, 255, 255, 0.9);
+    color: #113c66;
+    border-color: white;
+    box-shadow: 0 0 15px rgba(255,255,255,0.5);
+}
+
+/* --- APABILA RADIO 1 AKTIF --- */
+#s1:checked ~ .slides-wrapper .c1 { transform: translateX(0px) translateZ(100px) rotateY(0deg) scale(1.05); z-index: 10; opacity: 1; }
+#s1:checked ~ .slides-wrapper .c2 { transform: translateX(240px) translateZ(-50px) rotateY(-25deg); z-index: 9; opacity: 0.85; }
+#s1:checked ~ .slides-wrapper .c3 { transform: translateX(420px) translateZ(-100px) rotateY(-25deg); z-index: 8; opacity: 0.85; }
+#s1:checked ~ .slides-wrapper .c4 { transform: translateX(600px) translateZ(-150px) rotateY(-25deg); z-index: 7; opacity: 0; }
+#s1:checked ~ .slides-wrapper .c5 { transform: translateX(780px) translateZ(-200px) rotateY(-25deg); z-index: 6; opacity: 0; }
+#s1:checked ~ .next-labels .n2 { display: flex; right: 40px; }
+
+/* --- APABILA RADIO 2 AKTIF --- */
+#s2:checked ~ .slides-wrapper .c1 { transform: translateX(-240px) translateZ(-50px) rotateY(25deg); z-index: 9; opacity: 0.85; }
+#s2:checked ~ .slides-wrapper .c2 { transform: translateX(0px) translateZ(100px) rotateY(0deg) scale(1.05); z-index: 10; opacity: 1; }
+#s2:checked ~ .slides-wrapper .c3 { transform: translateX(240px) translateZ(-50px) rotateY(-25deg); z-index: 9; opacity: 0.85; }
+#s2:checked ~ .slides-wrapper .c4 { transform: translateX(420px) translateZ(-100px) rotateY(-25deg); z-index: 8; opacity: 0.85; }
+#s2:checked ~ .slides-wrapper .c5 { transform: translateX(600px) translateZ(-150px) rotateY(-25deg); z-index: 7; opacity: 0; }
+#s2:checked ~ .prev-labels .p1 { display: flex; left: 40px; }
+#s2:checked ~ .next-labels .n3 { display: flex; right: 40px; }
+
+/* --- APABILA RADIO 3 AKTIF (Lalai Asal) --- */
+#s3:checked ~ .slides-wrapper .c1 { transform: translateX(-420px) translateZ(-100px) rotateY(25deg); z-index: 8; opacity: 0.85; }
+#s3:checked ~ .slides-wrapper .c2 { transform: translateX(-240px) translateZ(-50px) rotateY(25deg); z-index: 9; opacity: 0.85; }
+#s3:checked ~ .slides-wrapper .c3 { transform: translateX(0px) translateZ(100px) rotateY(0deg) scale(1.05); z-index: 10; opacity: 1; }
+#s3:checked ~ .slides-wrapper .c4 { transform: translateX(240px) translateZ(-50px) rotateY(-25deg); z-index: 9; opacity: 0.85; }
+#s3:checked ~ .slides-wrapper .c5 { transform: translateX(420px) translateZ(-100px) rotateY(-25deg); z-index: 8; opacity: 0.85; }
+#s3:checked ~ .prev-labels .p2 { display: flex; left: 40px; }
+#s3:checked ~ .next-labels .n4 { display: flex; right: 40px; }
+
+/* --- APABILA RADIO 4 AKTIF --- */
+#s4:checked ~ .slides-wrapper .c1 { transform: translateX(-600px) translateZ(-150px) rotateY(25deg); z-index: 7; opacity: 0; }
+#s4:checked ~ .slides-wrapper .c2 { transform: translateX(-420px) translateZ(-100px) rotateY(25deg); z-index: 8; opacity: 0.85; }
+#s4:checked ~ .slides-wrapper .c3 { transform: translateX(-240px) translateZ(-50px) rotateY(25deg); z-index: 9; opacity: 0.85; }
+#s4:checked ~ .slides-wrapper .c4 { transform: translateX(0px) translateZ(100px) rotateY(0deg) scale(1.05); z-index: 10; opacity: 1; }
+#s4:checked ~ .slides-wrapper .c5 { transform: translateX(240px) translateZ(-50px) rotateY(-25deg); z-index: 9; opacity: 0.85; }
+#s4:checked ~ .prev-labels .p3 { display: flex; left: 40px; }
+#s4:checked ~ .next-labels .n5 { display: flex; right: 40px; }
+
+/* --- APABILA RADIO 5 AKTIF --- */
+#s5:checked ~ .slides-wrapper .c1 { transform: translateX(-780px) translateZ(-200px) rotateY(25deg); z-index: 6; opacity: 0; }
+#s5:checked ~ .slides-wrapper .c2 { transform: translateX(-600px) translateZ(-150px) rotateY(25deg); z-index: 7; opacity: 0; }
+#s5:checked ~ .slides-wrapper .c3 { transform: translateX(-420px) translateZ(-100px) rotateY(25deg); z-index: 8; opacity: 0.85; }
+#s5:checked ~ .slides-wrapper .c4 { transform: translateX(-240px) translateZ(-50px) rotateY(25deg); z-index: 9; opacity: 0.85; }
+#s5:checked ~ .slides-wrapper .c5 { transform: translateX(0px) translateZ(100px) rotateY(0deg) scale(1.05); z-index: 10; opacity: 1; }
+#s5:checked ~ .prev-labels .p4 { display: flex; left: 40px; }
+
+footer {
+    width: 100%;
+    background: #800000;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">Welcome To My Hobbies Page</div>
+
+<div class="navbar">
+    <div class="logo">
+        <img src="image/Sya pic.jpg" alt="Siti Nur Syasya">
+        <div class="logo-text">
+            <h1>SITI NUR SYASYA</h1>
+            <p>Information Management Student</p>
+        </div>
+    </div>
+
+    <div class="menu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="education.html">Education</a>
+        <a href="family.html">Family</a>
+        <a href="friends.html">Friends</a>
+        <a href="hobby.html" class="active">Hobby</a>
+        <a href="gallery.html">Gallery</a>
+    </div>
+</div>
+
+<div class="hobby-section">
+
+    <h1 class="title">My Hobbies</h1>
+
+    <div class="slider-container">
+        <input type="radio" name="slider" id="s1">
+        <input type="radio" name="slider" id="s2">
+        <input type="radio" name="slider" id="s3" checked>
+        <input type="radio" name="slider" id="s4">
+        <input type="radio" name="slider" id="s5">
+
+        <div class="prev-labels">
+            <label for="s1" class="btn prev p1">❮</label>
+            <label for="s2" class="btn prev p2">❮</label>
+            <label for="s3" class="btn prev p3">❮</label>
+            <label for="s4" class="btn prev p4">❮</label>
+        </div>
+
+        <div class="slides-wrapper">
+
+            <div class="card c1">
+                <img src="image/bowling.jpg" alt="Bowling">
+                <div class="card-content">
+                    <h2>Bowling</h2>
+                    <p>A great way to de-stress with friends while testing focus and coordination to hit that perfect strike!</p>
+                </div>
+            </div>
+
+            <div class="card c2">
+                <img src="image/hobby1.jpg" alt="Arabic Calligraphy">
+                <div class="card-content">
+                    <h2>Arabic Calligraphy</h2>
+                    <p>She enjoys practising Arabic calligraphy in her free time.</p>
+                </div>
+            </div>
+
+            <div class="card c3">
+                <img src="image/hobby2.jpg" alt="Cooking">
+                <div class="card-content">
+                    <h2>Playing Uno Card Game</h2>
+                    <p>Playing Uno card games is one of my hobbies. It is fun, entertaining, and helps me develop quick decision-making skills.</p>
+                </div>
+            </div>
+
+            <div class="card c4">
+                <img src="image/hobby3.jpg" alt="Food Hunting">
+                <div class="card-content">
+                    <h2>Food Hunting</h2>
+                    <p>Food hunting is one of my hobbies. I love discovering new places and trying unique dishes.</p>
+                </div>
+            </div>
+
+            <div class="card c5">
+                <img src="image/hobby4.jpg" alt="Building LEGO sets">
+                <div class="card-content">
+                    <h2>Building LEGO sets</h2>
+                    <p>A perfect blend of patience and creativity, turning tiny plastic bricks into amazing, highly detailed masterpieces.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="next-labels">
+            <label for="s2" class="btn next n2">❯</label>
+            <label for="s3" class="btn next n3">❯</label>
+            <label for="s4" class="btn next n4">❯</label>
+            <label for="s5" class="btn next n5">❯</label>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 Siti Nur Syasya. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

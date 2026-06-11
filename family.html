@@ -1,0 +1,342 @@
+<!DOCTYPE html>  
+<html>
+<head>
+    <title>Family Members</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, sans-serif;
+            background:url('image/background.png') no-repeat center center/cover;
+            background-attachment:fixed;
+            position:relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        body::before{
+            content:"";
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.55);
+            z-index:-1;
+        }
+
+  
+        .top-bar{
+            width:100%;
+            background:#800000;
+            color:white;
+            padding:15px 50px;
+            text-align:center;
+            font-size:18px;
+        }
+
+ 
+        .navbar{
+            width:100%;
+            background:white;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 40px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo{
+            display:flex;
+            align-items:center;
+        }
+
+        .logo img{
+            width:90px;
+            height:90px;
+            border-radius:50%;
+            object-fit:cover;
+            border:4px solid #800000;
+            margin-right:20px;
+        }
+
+        .logo-text h1{
+            color:#800000;
+            font-size:30px;
+        }
+
+        .logo-text p{
+            color:gray;
+            font-size:18px;
+        }
+
+
+        .menu ul{
+            list-style:none;
+            display:flex;
+            gap:10px;
+            flex-wrap:wrap;
+        }
+
+        .menu ul li a{
+            text-decoration:none;
+            color:#800000;
+            border:2px solid #800000;
+            padding:10px 20px;
+            border-radius:50px;
+            font-weight:bold;
+            background:white;
+            transition:0.3s;
+        }
+
+        .menu ul li a:hover{
+            background:#800000;
+            color:white;
+        }
+
+        .active{
+            background:#800000;
+            color:white !important;
+        }
+
+        .family-section{
+            padding:60px 40px;
+            flex: 1; 
+        }
+
+        .family-container{
+            max-width:1300px;
+            margin:auto;
+            background:white;
+            padding:40px;
+            border-radius:20px;
+            box-shadow:0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .title{
+            text-align:center;
+            color:#800000;
+            font-size:45px;
+            margin-bottom:50px;
+        }
+
+    
+        .family-grid{
+            display:grid;
+            grid-template-columns:repeat(3, 1fr);
+            gap:35px;
+        }
+
+        .family-card{
+            background:#f9f9f9;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+            transition:0.3s;
+            overflow:hidden;
+        }
+
+        .family-card:hover{
+            transform:translateY(-8px);
+        }
+
+        .family-card img{
+            width:100%;
+            aspect-ratio: 3 / 4; 
+            object-fit: cover; 
+            object-position: center;
+            background: #f0f0f0;
+            border-bottom: 5px solid #800000;
+        }
+
+        .family-info{
+            padding:25px;
+        }
+
+        .family-info h2{
+            color:#800000;
+            margin-bottom:10px;
+            font-size:24px;
+        }
+
+        .family-info h3{
+            color:#555;
+            margin-bottom:15px;
+            font-size:18px;
+        }
+
+        .family-info p{
+            color:#333;
+            line-height:1.7;
+            font-size:15px;
+        }
+
+        .back-btn{
+            display:inline-block;
+            margin-top:40px;
+            padding:15px 35px;
+            background:#800000;
+            color:white;
+            text-decoration:none;
+            border-radius:50px;
+            transition:0.3s;
+        }
+
+        .back-btn:hover{
+            background:#a00000;
+        }
+
+        footer {
+            width: 100%;
+            background: #800000;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            margin-top: 40px;
+            border-top: 3px solid #600000;
+        }
+
+        @media(max-width:1000px){
+            .family-grid{
+                grid-template-columns:repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:768px){
+            .navbar{
+                flex-direction:column;
+                gap:20px;
+            }
+
+            .menu ul{
+                justify-content:center;
+            }
+
+            .family-grid{
+                grid-template-columns:1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="top-bar">
+    Welcome To My Family Page
+</div>
+
+<div class="navbar">
+    <div class="logo">
+        <img src="image/Sya pic.jpg">
+        <div class="logo-text">
+            <h1>SITI NUR SYASYA</h1>
+            <p>Information Management Student</p>
+        </div>
+    </div>
+
+     <div class="menu">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutme.html">About Me</a></li>
+            <li><a href="education.html" class="active">Education</a></li>
+            <li><a href="family.html">Family Members</a></li>
+            <li><a href="friends.html">Friends</a></li>
+            <li><a href="hobby.html">Hobby</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+    </div>
+</div>
+
+<section class="family-section">
+<div class="family-container">
+    <h1 class="title">My Family Members</h1>
+
+    <div class="family-grid">
+
+        <div class="family-card">
+            <img src="image/Dad.jpg">
+            <div class="family-info">
+                <h2>Father</h2>
+                <h3>Mohd Rozi Bin Musa</h3>
+                <p>
+                    My father passed away when I was 5 years old. He was a hardworking and responsible person who always cared deeply for our family. Although I did not have much time with him, his kindness, strength, and values continue to inspire me every day.
+                </p>
+            </div>
+        </div>
+
+        <div class="family-card">
+            <img src="image/Mom.jpg">
+            <div class="family-info">
+                <h2>Mother</h2>
+                <h3>(Siti Sara Binti Yahya)</h3>
+                <p>
+                    My mother is a caring and loving person who always gives encouragement and guidance to our family. She inspires me to become a better person and always reminds me to stay strong and confident.
+                </p>
+            </div>
+        </div>
+
+        <div class="family-card">
+            <img src="image/brother.jpg">
+            <div class="family-info">
+                <h2>My Older Brother</h2>
+                <h3>(Muhammad Fakhrul Zikri Bin Mohd Rozi)</h3>
+                <p>
+                    My brother is someone who always brings happiness and positive energy to our family. We share many memorable moments together and support each other through every situation.
+                </p>
+            </div>
+        </div>
+
+        <div class="family-card">
+            <img src="image/sister (2).jpg">
+            <div class="family-info">
+                <h2>My Only Sister</h2>
+                <h3>(Siti Nur Shamimi Binti Mohd Rozi)</h3>
+                <p>
+                    My sister is caring and supportive, and she always motivates me to do my best. We enjoy spending quality time together and creating meaningful memories as siblings.
+                </p>
+            </div>
+        </div>
+
+        <div class="family-card">
+            <img src="image/brother2.jpg" style="object-position: center 20%;">
+            <div class="family-info">
+                <h2>My Second Brother</h2>
+                <h3>(Muhammad Farhan Hafiz Bin Mohd Rozi)</h3>
+                <p>
+                    My sibling plays an important role in my life by always giving encouragement and support. We help each other during difficult times and celebrate happy moments together.
+                </p>
+            </div>
+        </div>
+
+        <div class="family-card">
+            <img src="image/us.jpg">
+            <div class="family-info">
+                <h2>My Family</h2>
+                <h3>Family Picture</h3>
+                <p>
+                    My family is my biggest source of strength, love, and inspiration. They always encourage me to work hard, stay positive, and achieve my goals in both education and life.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <center>
+        <a href="index.html" class="back-btn">⬅ Back To Home</a>
+    </center>
+</div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Siti Nur Syasya. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
